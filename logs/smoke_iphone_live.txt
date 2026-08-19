@@ -1,0 +1,398 @@
+[32m2026-05-01 15:57:31[0m | [33m[1mWARNING [0m | [36minfrastructure.http.proxy_pool[0m:[36m__init__[0m:[36m60[0m - [33m[1mNo proxies configured, using direct connection[0m
+[32m2026-05-01 15:57:31[0m | [1mINFO    [0m | [36minfrastructure.http.http_client[0m:[36m__init__[0m:[36m33[0m - [1mNo proxies configured, using direct connection[0m
+[32m2026-05-01 15:57:31[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36m__init__[0m:[36m25[0m - [1mWB API initialized: version=v5, base_url=https://search.wb.ru, endpoint=/exactmatch/ru/common/v5/search[0m
+==========================================================================================
+WB live smoke-test
+  query:      'iPhone 17 256 Gb'
+  price:      500..200000
+  config:     RELEVANCE_AI_ENABLED=True AI_THRESHOLD=0.6 DEEPSEEK_ENABLED=True BORDERLINE_MARGIN=0.15
+  deepseek:   key_set=True model=deepseek/deepseek-chat
+==========================================================================================
+[32m2026-05-01 15:57:31[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch[0m:[36m117[0m - [1mSearching WB: query='iPhone 17 256 Gb' (page 1)[0m
+[32m2026-05-01 15:57:32[0m | [1mINFO    [0m | [36mparser.wb.wb_models[0m:[36mfrom_api_response[0m:[36m179[0m - [1mFirst product price fields (debug): salePriceU=None, priceU=None, has_sizes=True, sizes_price_keys=['basic', 'product', 'logistics', 'return'][0m
+[32m2026-05-01 15:57:32[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch[0m:[36m152[0m - [1m✅ WB API response: found 100 products for query 'iPhone 17 256 Gb'[0m
+[32m2026-05-01 15:57:32[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch_all_pages[0m:[36m301[0m - [1mPage %s: %s products fetched, %s new (total so far: %s) for query '%s'[0m
+[32m2026-05-01 15:57:32[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch[0m:[36m117[0m - [1mSearching WB: query='iPhone 17 256 Gb' (page 2)[0m
+[32m2026-05-01 15:57:32[0m | [1mINFO    [0m | [36mparser.wb.wb_models[0m:[36mfrom_api_response[0m:[36m179[0m - [1mFirst product price fields (debug): salePriceU=None, priceU=None, has_sizes=True, sizes_price_keys=['basic', 'product', 'logistics', 'return'][0m
+[32m2026-05-01 15:57:32[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch[0m:[36m152[0m - [1m✅ WB API response: found 100 products for query 'iPhone 17 256 Gb'[0m
+[32m2026-05-01 15:57:32[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch_all_pages[0m:[36m301[0m - [1mPage %s: %s products fetched, %s new (total so far: %s) for query '%s'[0m
+[32m2026-05-01 15:57:33[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch[0m:[36m117[0m - [1mSearching WB: query='iPhone 17 256 Gb' (page 3)[0m
+[32m2026-05-01 15:57:33[0m | [1mINFO    [0m | [36mparser.wb.wb_models[0m:[36mfrom_api_response[0m:[36m179[0m - [1mFirst product price fields (debug): salePriceU=None, priceU=None, has_sizes=True, sizes_price_keys=['basic', 'product', 'logistics', 'return'][0m
+[32m2026-05-01 15:57:33[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch[0m:[36m152[0m - [1m✅ WB API response: found 100 products for query 'iPhone 17 256 Gb'[0m
+[32m2026-05-01 15:57:33[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch_all_pages[0m:[36m301[0m - [1mPage %s: %s products fetched, %s new (total so far: %s) for query '%s'[0m
+[32m2026-05-01 15:57:34[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch[0m:[36m117[0m - [1mSearching WB: query='iPhone 17 256 Gb' (page 4)[0m
+[32m2026-05-01 15:57:34[0m | [1mINFO    [0m | [36mparser.wb.wb_models[0m:[36mfrom_api_response[0m:[36m179[0m - [1mFirst product price fields (debug): salePriceU=None, priceU=None, has_sizes=True, sizes_price_keys=['basic', 'product', 'logistics', 'return'][0m
+[32m2026-05-01 15:57:34[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch[0m:[36m152[0m - [1m✅ WB API response: found 100 products for query 'iPhone 17 256 Gb'[0m
+[32m2026-05-01 15:57:34[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch_all_pages[0m:[36m301[0m - [1mPage %s: %s products fetched, %s new (total so far: %s) for query '%s'[0m
+[32m2026-05-01 15:57:34[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch_all_pages[0m:[36m312[0m - [1mPage %s returned only duplicates, stopping pagination[0m
+[32m2026-05-01 15:57:34[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch_all_pages[0m:[36m324[0m - [1m✅ search_all_pages: collected %s unique products across %s page(s) for query '%s'[0m
+[32m2026-05-01 15:57:41[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36m_fetch_prices[0m:[36m485[0m - [1m✅ Fetched prices for 295 out of 300 products[0m
+[32m2026-05-01 15:57:41[0m | [1mINFO    [0m | [36mparser.wb.wb_api[0m:[36msearch_all_pages[0m:[36m343[0m - [1mCards API: updated prices for %s/%s products for query '%s'[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\artem\AppData\Local\Programs\Python\Python312\Lib\site-packages\huggingface_hub\file_download.py:138: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\artem\.cache\huggingface\hub\models--intfloat--multilingual-e5-small. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+WB вернул 300 товаров (после dedup по id).
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6860.14it/s]
+[32m2026-05-01 15:58:08[0m | [1mINFO    [0m | [36mparser.processing.filters[0m:[36m_get_relevance_model[0m:[36m84[0m - [1mAI relevance model loaded: %s (threshold=%s)[0m
+
+  #     price     ai   lex  decision
+------------------------------------------------------------------------------------------
+  0     71995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+  1     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+  2     71995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+  3     60969   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB eSIM Black
+  4     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+  5     78340   0.94  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black
+  6     78340   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Lavender
+  7     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+  8     60969   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB eSIM Sage
+  9     72074   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Mist Blue
+ 10     73641   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Sage
+ 11     70847   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Black (eSim) Без RuStore
+ 12     72980   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ nano SIM + eSIM White
+ 13     64916   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim черный
+ 14     74424   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Lavender
+ 15     73562   0.94  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black
+ 16     72931   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ, nano SIM + eSIM, Black
+ 17     73641   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Sage
+ 18     74424   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB White
+ 19     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+ 20     70370   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Lavender E Sim
+ 21     66346   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон Iphone 17, 256 GB (Dual eSim), Sage
+ 22     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+ 23     66346   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон Iphone 17, 256 GB (Dual eSim), Mist Blue
+ 24     64916   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim Фиолетовый
+ 25     65814   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Black (eSim) Без RuStore
+ 26     68833   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue E SIM
+ 27     64633   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Black Sim + eSim
+ 28     66754   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB чёрный
+ 29     70679   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Black SIM + eSIM, черный
+ 30     73641   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB White
+ 31     70679   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Lavender SIM + eSIM, фиолетовый
+ 32     67929   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb White (eSim) Без RuStore
+ 33     72074   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Mist Blue
+ 34     69893   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Sage E Sim
+ 35     69535   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb White E Sim
+ 36     69535   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Black E Sim
+ 37     73471   0.96  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Black
+ 38     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+ 39     70679   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ White SIM + eSIM, белый
+ 40     68409   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ (eSIM+eSIM) чёрный
+ 41     72517   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue
+ 42     61489   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB eSIM White
+ 43     71111   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, nano SIM + eSIM Blue
+ 44     66440   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue (eSim) Без RuStore
+ 45     77499   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Черный (Black) Новый (SIM + eSIM)
+ 46     70152   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, SIM+eSIM, Голубой (Blue)
+ 47     66989   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB White (eSIM)
+ 48     71844   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, SIM+eSIM, Фиолетовый (Lavender)
+ 49     73471   0.95  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb White
+ 50     59509   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Чёрный - eSIM + eSIM
+ 51     63768   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim зеленый
+ 52     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+ 53     73471   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Lavender
+ 54     67381   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Lavender (eSim) Без RuStore
+ 55     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+ 56     74167   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Чёрный - eSIM + eSIM
+ 57     70201   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb White (Sim+eSim) Без RuStore
+ 58     64717   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 GB (2 eSIM) Mist Blue (Голубой). Без RuStore
+ 59     71995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+ 60     70679   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Mist Blue SIM + eSIM, синий
+ 61     66989   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Lavender (eSIM)
+ 62     61860   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB eSIM Mist Blue
+ 63     64773   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Lavender Sim + eSim
+ 64     70716   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, SIM+eSIM, Белый (White)
+ 65     62410   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim голубой
+ 66    112646   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256GB Blue Esim+Esim
+ 67     66689   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim Фиолетовый
+ 68     68247   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Lavender eSIM Новый
+ 69     70942   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, SIM+eSIM, Черный (Black)
+ 70     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+ 71     62841   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, ESIM Black (без RuStore и Max)
+ 72     78971   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb Black (SIM + eSIM)
+ 73    121923   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro Max 256GB Silver eSIM
+ 74     66989   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Black (eSIM)
+ 75     66754   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB White
+ 76     78711   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb Mist Blue (SIM + eSIM)
+ 77     62456   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Чёрный - nanoSIM + eSIM
+ 78     78971   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb White (SIM + eSIM)
+ 79     78489   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb White, SIM + eSIM
+ 80     79128   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb Lavender (SIM + eSIM)
+ 81     66597   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Black (eSim) Без RuStore
+ 82    112646   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256GB Silver Esim+Esim
+ 83     66597   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Lavender (eSim) Без RuStore
+ 84     78971   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb Sage (SIM + eSIM)
+ 85     67381   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Lavender (eSim) Без RuStore
+ 86     70679   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Sage SIM + eSIM, зеленый
+ 87     66989   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Mist Blue (eSIM)
+ 88     82880   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB, Mist Blue
+ 89    109999   0.95  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256GB
+ 90     69339   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Sage (eSIM)
+ 91     79405   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb White Esim
+ 92     67021   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ синий SIM+e-SIM (без RuStore)
+ 93     66754   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Black (eSim) Без RuStore
+ 94     77747   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ Белый White новый
+ 95     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+ 96     66519   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue (eSim) Без RuStore
+ 97     70641   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 Гб Mist Blue, SIM + еSIM
+ 98     71618   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, SIM+eSIM, Зеленый (Sage)
+ 99     66989   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Lavender (eSIM) Без RuStore
+100     74832   0.95  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Sage
+101     62456   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Лавандовый - nanoSIM + eSIM
+102     59509   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Лавандовый - eSIM + eSIM
+103    100192   0.94  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black
+104    109999   0.95  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256GB
+105     73180   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, nano SIM + eSIM Blue
+106     66597   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Lavender (eSim) Без RuStore
+107     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+108     74450   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ черный SIM+e-SIM (без RuStore)
+109     59509   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Голубой - nanoSIM + eSIM
+110     83997   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb eSIM+eSIM, Sage Зеленый
+111     85422   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb eSIM+eSIM, Lavender Фиолетовый
+112     67370   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ (eSIM+eSIM) туманно-голубой
+113     83997   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb eSIM+eSIM, Black Черный
+114    157710   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro Max 256GB Blue Esim+Esim
+115     77499   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Зеленый (Sage) Новый (SIM + eSIM)
+116     59509   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Белый - eSIM + eSIM
+117     74450   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ белый SIM+e-SIM (без RuStore)
+118     70217   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Lavender без Max и RuStore
+119     62456   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Голубой - nanoSIM + eSIM
+120     68144   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 eSIM 256GB Sage (Зеленый) Новый
+121     77747   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ Черный Black новый
+122     84567   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb eSIM+eSIM, White Белый
+123     63581   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue (eSim)
+124     83653   0.94  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb Green
+125     74510   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 SIM 256GB Lavender (Лавандовый) Новый
+126     93633   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black (без RuStore)
+127     73794   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ nano SIM + eSIM, Sage
+128     83513   0.95  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Air 256 GB Black
+129     74790   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ Sage sim+eSIM (без RuStore)
+130     71033   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM White без Max и RuStore
+131     62531   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim голубой
+132     74761   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Sage (SIM + eSIM)
+133     66675   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Black (eSim) Без RuStore
+134     67375   0.92  2/2    OK  lexical_strong(2/2)  ::  Cмартфон iPhone 17 Черный Black 256 ГБ eSIM
+135     69548   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb, Mist Blue (без RuStore)
+136     67381   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb White (eSim) Без RuStore
+137    100049   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ зелёный
+138     71872   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM Lavender без Max и RuStore
+139     70323   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ (eSIM+eSIM) белый
+140     71183   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM Black без Max и RuStore
+141     67808   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM White без Max и RuStore
+142     66597   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue (eSim) Без RuStore
+143     67287   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Black без Max и RuStore
+144     70290   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Белый (White) Новый (SIM + eSIM)
+145     65861   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Sage Esim
+146     65814   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Lavender (eSim) Без RuStore
+147     63573   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue (eSim)
+148     88709   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ, nanoSim+eSim, Черный Black (без RuStore)
+149     65814   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Lavender (eSIM)
+150     71987   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Esim-Esim Black
+151     72173   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM Sage без Max и RuStore
+152     75139   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black SIM + eSIM ( без RuStore)
+153    102638   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256 GB (eSIM+eSIM) Cosmic Orange (Без RuStore)
+154     68223   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Lavender без Max и RuStore
+155    104988   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256 GB (eSIM) Silver (Без RuStore)
+156     88550   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Black eSim Only
+157     66989   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue (eSim) Без RuStore
+158     73306   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb Mist Blue Sim+eSim (без RuStore)
+159     70406   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM Mist Blue без Max и RuStore
+160     78302   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Air 256 GB Blue
+161     65814   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Sage (eSIM)
+162     72888   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон Iphone 17, 256 GB (Dual eSim), Sage
+163     76509   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 Gb Blue Голубой Sim+eSim
+164     77499   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Лавандовый (Lavender) Новый (SIM + eSIM)
+165     71086   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM Black без Max и RuStore
+166     67769   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ (eSIM+eSIM) зелёный
+167     86848   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB White
+168     70906   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Mist Blue (SIM + eSIM)
+169     73857   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Gb Mist Blue Sim+eSim (без RuStore)
+170     65814   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Black (eSIM)
+171     68559   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, nano SIM+eSIM, Black
+172     69927   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Black Черный sim+esim
+173     77504   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB mist blue nano-SIM+esim
+174     68995   0.97  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB
+175     75960   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Sage
+176     65814   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Black (eSim) Без RuStore
+177     82230   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Mist Blue (без RuStore, Nano+eSIM)
+178     78070   0.93  2/2    OK  lexical_strong(2/2)  ::  Cмартфон iPhone 17 Зеленый Sage 256 ГБ
+179     77747   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ Фиолетовый новый SIM+eSIM
+180     76687   0.93  2/2    OK  lexical_strong(2/2)  ::  IPhone 17 256Gb Blue Sim+ESIM
+181     70893   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb, Lavender (без RuStore)
+182     81115   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb Mist Blue (1Sim+eSim) без RuStore
+183     66991   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Lavender ESim
+184     87897   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Sage eSim Only
+185     76705   0.90  2/2    OK  lexical_strong(2/2)  ::  17 Iphone Lavender 256 ГБ eSIM + SIM
+186     74227   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 Gb Sage Зеленый шалфей eSIM+eSIM
+187     93633   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black (без RuStore)
+188     69139   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Blue Sim+Esim
+189     70496   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Lavender Sim+Esim
+190     77661   0.93  2/2    OK  lexical_strong(2/2)  ::  Смартфон Iphone 17 256 gb blue
+191     89841   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ, nanoSim+eSim, Фиолетовый (без RuStore)
+192     95682   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Black Dual nano Sim + eSim
+193     78867   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ Black (Черный) SIM+eSIM
+194     77296   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 Gb Black Черный Sim+eSim
+195     66745   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb eSIM+eSIM, White (без RuStore)
+196     65861   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black ESim
+197     89679   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB White NanoSIM+eSIM Новый
+198     67083   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Black без Max и RuStore
+199     77747   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ Голубой Blue новый SIM+eSIM
+200     88841   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb, Black Черный
+201     73688   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 SIM 256GB Black (Черный) Новый
+202     73548   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ черный e-SIM (без RuStore)
+203     75803   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 White (Dual eSIM + eSim)
+204     77747   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ Зеленый Sage новый SIM+eSIM
+205     68153   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Lavender без Max и RuStore
+206     70237   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM Mist Blue без Max и RuStore
+207     92324   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Sage (Dual eSIM + eSIM)
+208     72296   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ nano-SIM+eSIM голубой
+209     70220   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb, White (без RuStore)
+210     75803   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Sage (Dual eSIM + eSIM)
+211     98597   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Blue Dual nano SIM + eSIM
+212     87720   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ, nanoSim+eSim, Голубой (без RuStore)
+213     80354   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Black eSim + eSim
+214     74167   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Зеленый - eSIM + eSIM
+215     85177   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb Dual eSIM, Lavender Фиолетовый
+216     67737   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM White без Max и RuStore
+217     81728   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Lavender eSim + eSim
+218     70937   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM White без Max и RuStore
+219    104597   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256 GB (eSIM) Deep Blue (Без RuStore)
+220     65073   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Mist Blue Sim + eSim
+221     74878   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black SIM + eSIM ( без RuStore)
+222     87291   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256ГБ Black (SIM + eSIM)
+223     72296   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ nano-SIM+eSIM белый
+224     96294   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Blue (без RuStore)
+225     87897   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Lavender eSim Only
+226     69731   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон Apple iPhone 17 256GB, Sim + eSIM, Black
+227     67305   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ, Зеленый (без RuStore и Max)
+228     77955   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 Gb Black Черный eSIM+eSIM
+229     73923   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB Lavender (SIM + eSIM)
+230     90381   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Blue Dual Esim + Esim
+231     90020   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb nano Sim + eSim White
+232     94789   0.94  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black
+233     71608   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM Lavender без Max и RuStore
+234     67039   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Mist Blue без Max и RuStore
+235     69073   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Sage без Max и RuStore
+236     77109   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB Sim+eSim Черный
+237     67393   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Mist Blue без Max и RuStore
+238     75136   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 ГБ Sage sim+eSIM ( без RuStore)
+239     71494   0.93  2/2    OK  lexical_strong(2/2)  ::  Iphone 17 256GB White nano-SIM+eSIM
+240     79257   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 Gb Sage Зеленый шалфей Sim+eSim
+241     92324   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 White (Dual eSIM + eSim)
+242     72469   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ nano Sim+eSim черный
+243     90070   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB White Nano-Sim+eSim
+244     95201   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB White (без RuStore)
+245     71683   0.93  2/2    OK  lexical_strong(2/2)  ::  Iphone 17 256GB White eSIM
+246     72964   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB White (SIM + eSIM)
+247     93221   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB White NanoSim-eSim Новый Без RuStore
+248     72215   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 SIM+eSIM Mist Blue без Max и RuStore
+249     73649   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256Гб Черный eSIM без RuStore
+250     70989   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim черный
+251     95682   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Sage Dual NanoSIM + eSim
+252     77499   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Голубой (Mist Blue) Новый (SIM + eSIM)
+253     67994   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Sage без Max и RuStore
+254     71979   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim Фиолетовый
+255     64925   0.91  2/2    OK  lexical_strong(2/2)  ::  Cмартфон iPhone 17 Голубой Mist Blue 256 ГБ eSIM
+256     70265   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim голубой
+257     71616   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb Lavender (nano SIM+eSIM)
+258     96349   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Lavender (без RuStore)
+259     85644   0.94  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256GB eSim White
+260     68751   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb Lavender (Esim Only)
+261     97776   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 White (Dual eSIM + eSim)
+262     71979   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256ГБ Dual eSim зеленый
+263     83755   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb Dual eSIM, Black Черный
+264     67287   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Sage без Max и RuStore
+265     89898   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB White eSim Only
+266     75803   0.91  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Black Dual eSim + eSim
+267     93633   0.92  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Black (без RuStore)
+268     62248   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 Global 8 256 зелёный, nanoSim+eSim
+269     62248   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 Global 8 256 белый, nanoSim+eSim
+270     95682   0.91  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256G White (nano SIM + eSIM)
+271    121339   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256GB Silver (SIM+eSIM)
+272     76863   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Blue Dual Esim + Esim
+273     90141   0.89  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 A3520 256Gb белый 3G 4G 1Sim 6.3" OLED 12
+274     73640   0.91  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 Gb Blue Голубой eSIM+eSIM
+275     62456   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Белый - nanoSIM + eSIM
+276     69731   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон Apple iPhone 17 256GB, Sim + eSIM, Sage
+277     75210   0.90  1/2    REL missing_numeric(256gb)  ::  Смартфон iPhone 17 sim+esim 256 Sage
+278    109999   0.95  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 Pro 256GB
+279     72416   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 ГБ Esim-Esim Lavender
+280     62456   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Зелёный - nanoSIM + eSIM
+281     62248   0.91  1/2    REL missing_numeric(256gb)  ::  iPhone 17 Global 8 256 черный, nanoSim+eSim
+282     69167   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 eSIM Mist Blue без Max и RuStore
+283     74646   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB White SIM+esim (без RuStore)
+284     96349   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB Lavender (без RuStore)
+285     70906   0.92  2/2    OK  lexical_strong(2/2)  ::  Iphone 17 256GB Lavander nano-SIM+eSIM
+286     62248   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 Global 8 256 голубой, nanoSim+eSim
+287     95682   0.90  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Blue Dual nano SIM + eSIM
+288     97776   0.89  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Sage (Dual eSIM + eSIM)
+289     97776   0.91  1/2    REL missing_numeric(256gb)  ::  iPhone 17 256 Black Dual eSim + eSim
+290     88586   0.92  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb nanoSIM+eSIM, Black Черный
+291     69267   0.94  2/2    OK  lexical_strong(2/2)  ::  Iphone 17 256GB Black eSIM
+292     68059   0.93  2/2    OK  lexical_strong(2/2)  ::  Iphone 17 256GB Lavander eSIM
+293     65735   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256 gb Mist Blue (eSim)
+294     90093   0.89  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 A3520 256Gb черный 3G 4G 1Sim 6.3" OLED 1
+295     75137   0.91  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256 GB White Белый sim+esim
+296     68290   0.93  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb White E-sim Only
+297     90371   0.90  2/2    OK  lexical_strong(2/2)  ::  iPhone 17 256Gb Lavender (1Sim+eSim) без RuStore
+298     79009   0.90  2/2    OK  lexical_strong(2/2)  ::  Смартфон iPhone 17 256GB lavender nano-SIM+esim
+299     72371   0.91  2/2    OK  lexical_strong(2/2)  ::  Cмартфон iPhone 17 Голубой Mist Blue 256 ГБ eSIM
+
+Локальный итог: 257 OK, 43 REL. DeepSeek-кандидаты: 0 borderline + 0 suspect_lexical.
+
+Запускаю filter_products_async (полный пайплайн)…
+[32m2026-05-01 15:58:10[0m | [1mINFO    [0m | [36mparser.processing.filters[0m:[36m_log_stats[0m:[36m350[0m - [1mFiltering stats for query 'iPhone 17 256 Gb': 257 passed, 43 filtered by relevance, 0 by exclude words, 0 by price range[0m
+Финал: 257 товара(ов) прошло пайплайн.
+
+  [DROP] ai=0.89  price=70217  ::  iPhone 17 256 eSIM Lavender без Max и RuStore
+  [DROP] ai=0.90  price=71033  ::  iPhone 17 256 SIM+eSIM White без Max и RuStore
+  [DROP] ai=0.89  price=71872  ::  iPhone 17 256 SIM+eSIM Lavender без Max и RuStore
+  [DROP] ai=0.90  price=71183  ::  iPhone 17 256 SIM+eSIM Black без Max и RuStore
+  [DROP] ai=0.89  price=67808  ::  iPhone 17 256 eSIM White без Max и RuStore
+  [DROP] ai=0.90  price=67287  ::  iPhone 17 256 eSIM Black без Max и RuStore
+  [DROP] ai=0.90  price=72173  ::  iPhone 17 256 SIM+eSIM Sage без Max и RuStore
+  [DROP] ai=0.89  price=68223  ::  iPhone 17 256 eSIM Lavender без Max и RuStore
+  [DROP] ai=0.90  price=70406  ::  iPhone 17 256 SIM+eSIM Mist Blue без Max и RuStore
+  [DROP] ai=0.90  price=71086  ::  iPhone 17 256 SIM+eSIM Black без Max и RuStore
+  [DROP] ai=0.90  price=95682  ::  iPhone 17 256 Black Dual nano Sim + eSim
+  [DROP] ai=0.90  price=67083  ::  iPhone 17 256 eSIM Black без Max и RuStore
+  [DROP] ai=0.90  price=75803  ::  iPhone 17 256 White (Dual eSIM + eSim)
+  [DROP] ai=0.89  price=68153  ::  iPhone 17 256 eSIM Lavender без Max и RuStore
+  [DROP] ai=0.90  price=70237  ::  iPhone 17 256 SIM+eSIM Mist Blue без Max и RuStore
+  [DROP] ai=0.89  price=92324  ::  iPhone 17 256 Sage (Dual eSIM + eSIM)
+  [DROP] ai=0.89  price=75803  ::  iPhone 17 256 Sage (Dual eSIM + eSIM)
+  [DROP] ai=0.90  price=98597  ::  iPhone 17 256 Blue Dual nano SIM + eSIM
+  [DROP] ai=0.89  price=67737  ::  iPhone 17 256 eSIM White без Max и RuStore
+  [DROP] ai=0.90  price=70937  ::  iPhone 17 256 SIM+eSIM White без Max и RuStore
+  [DROP] ai=0.90  price=90381  ::  iPhone 17 256 Blue Dual Esim + Esim
+  [DROP] ai=0.89  price=71608  ::  iPhone 17 256 SIM+eSIM Lavender без Max и RuStore
+  [DROP] ai=0.89  price=67039  ::  iPhone 17 256 eSIM Mist Blue без Max и RuStore
+  [DROP] ai=0.89  price=69073  ::  iPhone 17 256 eSIM Sage без Max и RuStore
+  [DROP] ai=0.89  price=67393  ::  iPhone 17 256 eSIM Mist Blue без Max и RuStore
+  [DROP] ai=0.90  price=92324  ::  iPhone 17 256 White (Dual eSIM + eSim)
+  [DROP] ai=0.90  price=72215  ::  iPhone 17 256 SIM+eSIM Mist Blue без Max и RuStore
+  [DROP] ai=0.90  price=95682  ::  iPhone 17 256 Sage Dual NanoSIM + eSim
+  [DROP] ai=0.89  price=67994  ::  iPhone 17 256 eSIM Sage без Max и RuStore
+  [DROP] ai=0.90  price=97776  ::  iPhone 17 256 White (Dual eSIM + eSim)
+  [DROP] ai=0.89  price=67287  ::  iPhone 17 256 eSIM Sage без Max и RuStore
+  [DROP] ai=0.91  price=75803  ::  iPhone 17 256 Black Dual eSim + eSim
+  [DROP] ai=0.89  price=62248  ::  iPhone 17 Global 8 256 зелёный, nanoSim+eSim
+  [DROP] ai=0.89  price=62248  ::  iPhone 17 Global 8 256 белый, nanoSim+eSim
+  [DROP] ai=0.91  price=95682  ::  iPhone 17 256G White (nano SIM + eSIM)
+  [DROP] ai=0.90  price=76863  ::  iPhone 17 256 Blue Dual Esim + Esim
+  [DROP] ai=0.90  price=75210  ::  Смартфон iPhone 17 sim+esim 256 Sage
+  [DROP] ai=0.91  price=62248  ::  iPhone 17 Global 8 256 черный, nanoSim+eSim
+  [DROP] ai=0.89  price=69167  ::  iPhone 17 256 eSIM Mist Blue без Max и RuStore
+  [DROP] ai=0.90  price=62248  ::  iPhone 17 Global 8 256 голубой, nanoSim+eSim
+  [DROP] ai=0.90  price=95682  ::  iPhone 17 256 Blue Dual nano SIM + eSIM
+  [DROP] ai=0.89  price=97776  ::  iPhone 17 256 Sage (Dual eSIM + eSIM)
+  [DROP] ai=0.91  price=97776  ::  iPhone 17 256 Black Dual eSim + eSim
+
+=== ИТОГ ===
+  WB:                300
+  Локально OK:       257  (REL: 43)
+  borderline-band:   0
+  suspect_lexical:   0  (новый отлов keyword-stuffing)
+  Прошло пайплайн:   257
