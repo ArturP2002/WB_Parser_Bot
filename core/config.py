@@ -56,6 +56,11 @@ class Config:
     HOT_MAX_PAGES: int = int(os.getenv("HOT_MAX_PAGES", "1"))
     # Fast seed: page-1 only so first Telegram events arrive within ~2s.
     SEED_MAX_CONCURRENT: int = int(os.getenv("SEED_MAX_CONCURRENT", "5"))
+    # Stream matching page-1 products immediately; this caps initial chat spam
+    # without delaying hot readiness on very large WB responses.
+    SEED_NOTIFICATION_MAX_PRODUCTS: int = int(
+        os.getenv("SEED_NOTIFICATION_MAX_PRODUCTS", "20")
+    )
     # Deep scan (pages 2..N) runs in background and must not block hot cycles.
     BOOTSTRAP_MAX_PAGES: int = int(os.getenv("BOOTSTRAP_MAX_PAGES", os.getenv("WB_API_MAX_PAGES", "10")))
     BOOTSTRAP_MAX_CONCURRENT: int = int(os.getenv("BOOTSTRAP_MAX_CONCURRENT", "1"))

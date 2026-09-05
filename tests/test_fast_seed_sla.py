@@ -76,9 +76,9 @@ class ParserEngineSlaTests(unittest.IsolatedAsyncioTestCase):
             new=AsyncMock(return_value=products),
         ) as search_mock, patch.object(
             engine.processor,
-            "process_bootstrap",
-            new=AsyncMock(return_value=events),
-        ), patch(
+            "process_fast_seed",
+            new=AsyncMock(return_value=len(events)),
+        ) as process_mock, patch(
             "parser.engine.bootstrap_engine.RedisStreams.add_bootstrap_event",
             new=AsyncMock(),
         ), patch(
@@ -93,8 +93,48 @@ class ParserEngineSlaTests(unittest.IsolatedAsyncioTestCase):
             count = await engine.run_seed(task)
 
         search_mock.assert_awaited_once_with("iphone", page=1, fast=True)
+        process_mock.assert_awaited_once()
         deep_mock.assert_awaited_once_with(42)
         self.assertEqual(count, 1)
+
+    async def test_production_seed_is_not_awaited_before_hot(self):
+        session = MagicMock()
+        engine = ParserEngine(session)
+
+        pending = MagicMock()
+        pending.bootstrap_done = False
+        pending.is_active = True
+        pending.id = 99
+
+        active = MagicMock()
+        active.bootstrap_done = True
+        active.is_active = True
+        active.id = 1
+
+        engine.bootstrap_engine.schedule_deep_from_queue = MagicMock()
+        engine.bootstrap_engine.schedule_pending_seeds = MagicMock(return_value=1)
+        engine.hot_engine.run = AsyncMock(return_value=0)
+
+        with patch(
+            "parser.engine.parser_engine.ParserQueues.drain_wake",
+            new=AsyncMock(return_value=[]),
+        ), patch.object(
+            engine.task_loader,
+            "load_tasks",
+            new=AsyncMock(return_value=[pending, active]),
+        ), patch.object(
+            engine.task_loader,
+            "force_reload",
+            new=AsyncMock(return_value=[pending, active]),
+        ), patch(
+            "parser.engine.parser_engine.config"
+        ) as cfg:
+            cfg.PARSER_TEST_MODE = False
+            cfg.HOT_CYCLE_TARGET_SECONDS = 0
+            await engine.run_cycle()
+
+        engine.bootstrap_engine.schedule_pending_seeds.assert_called_once()
+        engine.hot_engine.run.assert_awaited_once_with([active])
 
 
 class DeepMergeNoSpamTests(unittest.IsolatedAsyncioTestCase):

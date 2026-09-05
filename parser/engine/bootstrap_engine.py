@@ -21,6 +21,9 @@ class BootstrapEngine:
     def __init__(self, session: AsyncSession):
         self.session = session
         self.processor = TaskProcessor(session)
+        self._seed_sem = asyncio.Semaphore(config.SEED_MAX_CONCURRENT)
+        self._seed_running: set[asyncio.Task] = set()
+        self._seed_in_flight: set[int] = set()
         self._deep_sem = asyncio.Semaphore(config.BOOTSTRAP_MAX_CONCURRENT)
         self._deep_running: set[asyncio.Task] = set()
         self._deep_in_flight: set[int] = set()
@@ -29,9 +32,11 @@ class BootstrapEngine:
         """Page-1 fast fetch → bootstrap notifications → mark hot-ready."""
         logger.info(f"Seed task {task.id}: query='{task.query}' (page 1, fast)")
         wb_products = await wb_api.search(task.query, page=1, fast=True)
-        events = await self.processor.process_bootstrap(task, wb_products)
-        for event in events:
-            await RedisStreams.add_bootstrap_event(event)
+        event_count = await self.processor.process_fast_seed(
+            task,
+            wb_products,
+            RedisStreams.add_bootstrap_event,
+        )
 
         if (
             config.BOOTSTRAP_DEEP_ENABLED
@@ -40,10 +45,45 @@ class BootstrapEngine:
         ):
             await ParserQueues.enqueue_deep(task.id)
 
-        return len(events)
+        return event_count
+
+    def schedule_pending_seeds(self, tasks: List[SearchTask]) -> int:
+        """Start pending seeds in background so active hot tasks never wait."""
+        if config.PARSER_TEST_MODE:
+            return 0
+
+        scheduled = 0
+        for task in tasks:
+            if task.bootstrap_done or task.id in self._seed_in_flight:
+                continue
+            self._seed_in_flight.add(task.id)
+            background = asyncio.create_task(self._seed_worker(task.id))
+            self._seed_running.add(background)
+            background.add_done_callback(self._seed_running.discard)
+            scheduled += 1
+
+        if scheduled:
+            logger.info(f"Scheduled {scheduled} fast seed task(s) in background")
+        return scheduled
+
+    async def _seed_worker(self, task_id: int) -> None:
+        try:
+            async with self._seed_sem:
+                factory = _db_module.AsyncSessionLocal
+                async with factory() as session:
+                    repo = SearchTaskRepository(session)
+                    task = await repo.get_by_id(task_id)
+                    if not task or not task.is_active or task.bootstrap_done:
+                        return
+                    engine = BootstrapEngine(session)
+                    await engine.run_seed(task)
+        except Exception as e:
+            logger.error(f"Seed failed for task {task_id}: {e}", exc_info=True)
+        finally:
+            self._seed_in_flight.discard(task_id)
 
     async def run_pending_seeds(self, tasks: List[SearchTask]) -> int:
-        """Seed all tasks that are not yet hot-ready (bootstrap_done=False)."""
+        """Await pending seeds (test/backwards-compatible path)."""
         pending = [t for t in tasks if not t.bootstrap_done]
         if not pending:
             return 0

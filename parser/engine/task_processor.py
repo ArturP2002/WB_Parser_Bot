@@ -1,7 +1,7 @@
 """Shared task processing: product upsert and event emission."""
 import asyncio
 from datetime import datetime
-from typing import Dict, List, Optional, Set
+from typing import Awaitable, Callable, Dict, List, Optional, Set
 
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -13,7 +13,11 @@ from database.repositories.product_repository import ProductRepository
 from database.repositories.task_repository import SearchTaskRepository
 from event_detector.detector.price_detector import PriceDetector
 from parser.processing.deduplicator import Deduplicator
-from parser.processing.filters import filter_products_async, filter_products_light
+from parser.processing.filters import (
+    filter_products_async,
+    filter_products_light,
+    filter_products_seed_fast,
+)
 from parser.processing.product_normalizer import ProductNormalizer
 from parser.processing.seller_grouper import SellerGrouper
 from parser.snapshot.task_snapshot import TaskSnapshotStore
@@ -114,6 +118,68 @@ class TaskProcessor:
             len(events),
         )
         return events
+
+    async def process_fast_seed(
+        self,
+        task: SearchTask,
+        wb_products: List[WBProduct],
+        emit_event: Callable[[dict], Awaitable[None]],
+    ) -> int:
+        """Build page-1 baseline and stream initial events immediately.
+
+        This intentionally avoids the AI pipeline. It persists one matching
+        product at a time and publishes its event as soon as the database
+        transaction is visible to the notifier, instead of waiting for the
+        whole WB page to finish.
+        """
+        filtered = filter_products_seed_fast(wb_products, task)
+        snapshot = {
+            product.id: product.price
+            for product in filtered
+            if product.price is not None
+        }
+
+        emitted = 0
+        max_events = max(1, config.SEED_NOTIFICATION_MAX_PRODUCTS)
+        for wb_product in filtered:
+            if emitted >= max_events:
+                break
+            if wb_product.price is None:
+                continue
+
+            persisted = await self._persist_product(wb_product, task)
+            if not persisted:
+                continue
+            product, best_price = persisted
+            if best_price is None:
+                continue
+
+            event = await self.price_detector.detect_event(
+                product=product,
+                task=task,
+                current_price=best_price,
+            )
+            if not event:
+                continue
+
+            event["notify_mode"] = "bootstrap"
+            # Product/seller and price history must be visible before notifier
+            # reads the event from Redis.
+            await self.session.commit()
+            await emit_event(event)
+            emitted += 1
+
+        # Keep the whole fast-filtered page as hot baseline so the next hot
+        # cycle does not resend page-1 products that exceeded the chat cap.
+        await TaskSnapshotStore.save_prices(task.id, snapshot)
+        await self._mark_task_checked(task.id, bootstrap_done=True)
+        await self.session.commit()
+
+        logger.info(
+            f"Fast seed task {task.id}: {len(filtered)} baseline products, "
+            f"{emitted} events streamed"
+        )
+        return emitted
 
     async def process_deep_merge(
         self,

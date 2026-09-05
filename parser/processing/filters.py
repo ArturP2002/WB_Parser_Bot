@@ -1,4 +1,5 @@
 """Product filters."""
+import asyncio
 from threading import Lock
 from typing import List, Optional, Tuple
 import re
@@ -15,6 +16,7 @@ except Exception:  # pragma: no cover - defensive fallback for runtime env issue
 
 
 _model_lock = Lock()
+_inference_lock = Lock()
 _relevance_model = None
 
 
@@ -236,19 +238,23 @@ def _ai_relevance_scores(query: str, product_names: List[str]) -> Optional[List[
             f"passage: {normalize_text_for_relevance(name)}"
             for name in product_names
         ]
-        query_emb = model.encode(
-            [query_input],
-            convert_to_numpy=True,
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
-        doc_embs = model.encode(
-            doc_inputs,
-            convert_to_numpy=True,
-            normalize_embeddings=True,
-            batch_size=config.RELEVANCE_AI_BATCH_SIZE,
-            show_progress_bar=False,
-        )
+        # sentence-transformers/torch work is synchronous and CPU-heavy. This
+        # function is called via asyncio.to_thread; serialize model inference
+        # to avoid concurrent torch calls exhausting CPU on the parser host.
+        with _inference_lock:
+            query_emb = model.encode(
+                [query_input],
+                convert_to_numpy=True,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )
+            doc_embs = model.encode(
+                doc_inputs,
+                convert_to_numpy=True,
+                normalize_embeddings=True,
+                batch_size=config.RELEVANCE_AI_BATCH_SIZE,
+                show_progress_bar=False,
+            )
         query_vec = query_emb[0].tolist() if hasattr(query_emb[0], "tolist") else query_emb[0]
         scores: List[float] = []
         for doc in doc_embs:
@@ -392,6 +398,30 @@ def filter_products_light(
     return filtered
 
 
+def filter_products_seed_fast(
+    products: List[WBProduct],
+    task: SearchTask,
+) -> List[WBProduct]:
+    """Fast deterministic seed filter without AI/model loading.
+
+    The first notification is latency-sensitive. Numeric tokens and the
+    existing lexical gate still prevent obvious mismatches; full AI filtering
+    remains available to hot/deep processing outside this critical path.
+    """
+    filtered: List[WBProduct] = []
+    for product in products:
+        if contains_excluded_words(product, task.exclude_words):
+            continue
+        if not price_in_range(product, task.price_min, task.price_max):
+            continue
+        if _missing_query_numerics(product.name, task.query):
+            continue
+        if not _keyword_relevance(product.name, task.query):
+            continue
+        filtered.append(product)
+    return filtered
+
+
 def _log_stats(query: str, filtered: int, relevance: int, excluded: int, price: int) -> None:
     if relevance or excluded or price:
         logger.info(
@@ -451,7 +481,12 @@ async def filter_products_async(
 
     ai_scores: Optional[List[float]] = None
     if config.RELEVANCE_AI_ENABLED and task.query:
-        ai_scores = _ai_relevance_scores(task.query, [p.name for p in products])
+        # Never block the parser event loop with model loading/inference.
+        ai_scores = await asyncio.to_thread(
+            _ai_relevance_scores,
+            task.query,
+            [p.name for p in products],
+        )
 
     stage, borderline = _decide_stages(products, task, ai_scores)
 

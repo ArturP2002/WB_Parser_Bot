@@ -37,10 +37,12 @@ class ParserEngine:
             # Kick deep workers without awaiting them (must not stall hot).
             self.bootstrap_engine.schedule_deep_from_queue()
 
-            # Fast page-1 seed for new categories (await — short path).
-            await self.bootstrap_engine.run_pending_seeds(tasks)
-            # Seeds may have enqueued deep work — start it without awaiting.
-            self.bootstrap_engine.schedule_deep_from_queue()
+            # Never hold existing hot monitoring behind a new category. Seeds
+            # publish their first events in background as products are ready.
+            if config.PARSER_TEST_MODE:
+                await self.bootstrap_engine.run_pending_seeds(tasks)
+            else:
+                self.bootstrap_engine.schedule_pending_seeds(tasks)
 
             tasks = await self.task_loader.force_reload()
             hot_tasks = [
