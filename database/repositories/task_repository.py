@@ -31,6 +31,15 @@ class SearchTaskRepository:
             .options(selectinload(SearchTask.exclude_words))
         )
         return list(result.scalars().all())
+
+    async def get_by_id(self, task_id: int) -> Optional[SearchTask]:
+        """Get a single active-or-not task with exclude words loaded."""
+        result = await self.session.execute(
+            select(SearchTask)
+            .where(SearchTask.id == task_id)
+            .options(selectinload(SearchTask.exclude_words))
+        )
+        return result.scalar_one_or_none()
     
     async def create(
         self,

@@ -20,8 +20,12 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Set SQLAlchemy URL from app config
-config.set_main_option("sqlalchemy.url", app_config.DATABASE_URL)
+# Set SQLAlchemy URL from app config.
+# ConfigParser treats % as interpolation syntax — double them for alembic.ini storage.
+config.set_main_option(
+    "sqlalchemy.url",
+    app_config.DATABASE_URL.replace("%", "%%"),
+)
 
 # add your model's MetaData object here
 # for 'autogenerate' support

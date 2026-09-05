@@ -54,8 +54,16 @@ class Config:
     HOT_PROCESS_CONCURRENCY: int = int(os.getenv("HOT_PROCESS_CONCURRENCY", "20"))
     HOT_CYCLE_TARGET_SECONDS: float = float(os.getenv("HOT_CYCLE_TARGET_SECONDS", "2.0"))
     HOT_MAX_PAGES: int = int(os.getenv("HOT_MAX_PAGES", "1"))
+    # Fast seed: page-1 only so first Telegram events arrive within ~2s.
+    SEED_MAX_CONCURRENT: int = int(os.getenv("SEED_MAX_CONCURRENT", "5"))
+    # Deep scan (pages 2..N) runs in background and must not block hot cycles.
     BOOTSTRAP_MAX_PAGES: int = int(os.getenv("BOOTSTRAP_MAX_PAGES", os.getenv("WB_API_MAX_PAGES", "10")))
     BOOTSTRAP_MAX_CONCURRENT: int = int(os.getenv("BOOTSTRAP_MAX_CONCURRENT", "1"))
+    BOOTSTRAP_DEEP_ENABLED: bool = os.getenv("BOOTSTRAP_DEEP_ENABLED", "true").lower() in {
+        "1",
+        "true",
+        "yes",
+    }
     PROXY_RATE_LIMIT_PER_SEC: float = float(os.getenv("PROXY_RATE_LIMIT_PER_SEC", "5"))
     # AI relevance filter settings (local sentence-transformers model)
     RELEVANCE_AI_ENABLED: bool = os.getenv("RELEVANCE_AI_ENABLED", "true").lower() in {"1", "true", "yes"}
@@ -76,7 +84,8 @@ class Config:
     PARSER_TEST_MAX_TASKS: int = int(os.getenv("PARSER_TEST_MAX_TASKS", "1"))
     PARSER_TEST_MAX_PRODUCTS: int = int(os.getenv("PARSER_TEST_MAX_PRODUCTS", "5"))
     PARSER_CYCLE_SLEEP: float = float(os.getenv("PARSER_CYCLE_SLEEP", "1.0"))
-    TASK_LOADER_INTERVAL: int = int(os.getenv("TASK_LOADER_INTERVAL", "10"))
+    # Fallback poll when Redis wake is missed; wake path is preferred for ~2s SLA.
+    TASK_LOADER_INTERVAL: int = int(os.getenv("TASK_LOADER_INTERVAL", "2"))
     SCHEDULER_INTERVAL: int = int(os.getenv("SCHEDULER_INTERVAL", "3"))
     
     # Логирование

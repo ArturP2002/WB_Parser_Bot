@@ -115,6 +115,45 @@ class TaskProcessor:
         )
         return events
 
+    async def process_deep_merge(
+        self,
+        task: SearchTask,
+        wb_products: List[WBProduct],
+    ) -> int:
+        """Persist deeper pages into DB/snapshot without re-notifying known wb_ids."""
+        old_snapshot = await TaskSnapshotStore.get_prices(task.id)
+        filtered = await filter_products_async(wb_products, task)
+        if config.PARSER_TEST_MODE:
+            filtered = filtered[: config.PARSER_TEST_MAX_PRODUCTS]
+
+        snapshot_update: Dict[int, int] = {}
+        merged = 0
+        for wb_product in filtered:
+            if wb_product.price is None:
+                continue
+            if wb_product.id in old_snapshot:
+                # Already seeded/notified — only refresh price in snapshot.
+                snapshot_update[wb_product.id] = wb_product.price
+                continue
+            persisted = await self._persist_product(wb_product, task)
+            if not persisted:
+                continue
+            product, best_price = persisted
+            if best_price is None:
+                continue
+            snapshot_update[wb_product.id] = best_price
+            merged += 1
+
+        await TaskSnapshotStore.merge_prices(task.id, snapshot_update)
+        await self._mark_task_checked(task.id, bootstrap_done=True)
+        await self.session.commit()
+
+        logger.info(
+            f"Deep merge task {task.id}: {len(filtered)} products scanned, "
+            f"{merged} new persisted (no spam)"
+        )
+        return merged
+
     async def process_hot(
         self,
         task: SearchTask,

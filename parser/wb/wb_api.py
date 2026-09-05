@@ -245,18 +245,21 @@ class WBAPI:
         max_pages: int | None = None,
         *,
         fast: bool = False,
+        start_page: int = 1,
     ) -> List[WBProduct]:
         """Search products across multiple pages (up to 1000 products).
 
-        Iterates pages 1..max_pages, collecting products from each page.
+        Iterates pages start_page..max_pages, collecting products from each page.
         Stops early when a page returns no products (end of results).
-        Uses total from first page to optimize pagination.
+        Uses total from first fetched page to optimize pagination.
         Adds rate-limiting between page requests to avoid 429 errors.
 
         Args:
             query: Search query
-            max_pages: Maximum number of pages to fetch (1-10, default from config).
+            max_pages: Maximum page number to fetch (1-10, default from config).
                        Each page returns ~100 products.
+            fast: Skip request delays / Cards API enrichment when True.
+            start_page: First page to fetch (use 2+ after a fast seed of page 1).
 
         Returns:
             Merged list of products from all pages.
@@ -265,12 +268,14 @@ class WBAPI:
             max_pages = config.WB_API_MAX_PAGES
         # Clamp to [1, 10]
         max_pages = max(1, min(max_pages, 10))
+        start_page = max(1, min(start_page, max_pages))
 
         all_products: List[WBProduct] = []
         seen_ids: set[int] = set()
-        total_products = None  # Will be set from first page response
+        total_products = None  # Will be set from first fetched page response
+        page = start_page - 1  # for logging if loop never runs
 
-        for page in range(1, max_pages + 1):
+        for page in range(start_page, max_pages + 1):
             page_products = await self.search(query, page=page, fast=fast)
 
             if not page_products:
@@ -281,16 +286,16 @@ class WBAPI:
                 )
                 break
 
-            # On first page, try to get total from response to optimize pagination
-            if page == 1 and total_products is None:
+            # On first fetched page, try to get total from response to optimize pagination
+            if page == start_page and total_products is None:
                 # Estimate total from first page (usually ~100 products per page)
                 # If we got 100 products, there might be more pages
                 # If we got less, likely this is the last page
                 if len(page_products) < 100:
                     # Likely last page, adjust max_pages
-                    max_pages = 1
+                    max_pages = page
                     logger.debug(
-                        f"First page returned {len(page_products)} products, "
+                        f"Page {page} returned {len(page_products)} products, "
                         f"likely last page - stopping pagination"
                     )
 
@@ -328,7 +333,7 @@ class WBAPI:
         logger.info(
             "✅ search_all_pages: collected %s unique products across %s page(s) for query '%s'",
             len(all_products),
-            min(page, max_pages) if all_products else 0,
+            (page - start_page + 1) if all_products else 0,
             query,
         )
 

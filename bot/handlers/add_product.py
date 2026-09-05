@@ -123,6 +123,14 @@ async def process_exclude_words(
         price_max=price_max,
         exclude_words=exclude_words,
     )
+
+    # Wake parser immediately so seed starts without waiting for task-cache TTL.
+    try:
+        from infrastructure.redis.parser_queues import ParserQueues
+
+        await ParserQueues.wake_task(task.id)
+    except Exception as e:
+        logger.warning(f"Failed to wake parser for task {task.id}: {e}")
     
     await state.clear()
     

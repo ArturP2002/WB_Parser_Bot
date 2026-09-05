@@ -20,7 +20,7 @@ class TaskLoader:
         self._update_interval = config.TASK_LOADER_INTERVAL
     
     async def load_tasks(self) -> List:
-        """Load tasks with caching (update every 10 seconds)."""
+        """Load tasks with caching (update every TASK_LOADER_INTERVAL seconds)."""
         now = datetime.utcnow()
         
         # Check if cache needs update
